@@ -1,0 +1,12 @@
+pandas
+scikit-learn
+sentence-transformers
+gensim
+nltk
+emoji
+tweetnlp
+lightgbm
+spacy
+# spacy download en_core_web_sm
+smote-variants
+imblearn

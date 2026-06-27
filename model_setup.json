@@ -1,0 +1,190 @@
+{
+    "description": "Configuration for replacing the regression block from res1 to res8 and Plank & Hovy experiments. Feature matrices are stored as strings and must be mapped to actual Python variables before calling the functions.",
+    "feature_registry_note": {
+        "X_ph": "Plank & Hovy / stable bag-of-words feature matrix",
+        "X_pos": "POS feature matrix",
+        "X_entropy": "Punctuation entropy feature matrix",
+        "X_ei_lexicon": "E/I lexicon feature matrix",
+        "X_sn_lexicon": "S/N lexicon feature matrix",
+        "X_jp_lexicon": "J/P lexicon feature matrix"
+    },
+    "experiments": [
+        {
+            "result_name": "p_n_h_results",
+            "model_label": "Plank & Hovy",
+            "function": "run_planknhovy_method",
+            "resampling_method": null,
+            "axes": ["E/I", "S/N", "T/F", "J/P"]
+        },
+        {
+            "result_name": "p_n_h_bln_smote_results",
+            "model_label": "Plank & Hovy Bln SMOTE",
+            "function": "run_planknhovy_method",
+            "resampling_method": "borderline_smote",
+            "axes": ["E/I", "S/N", "T/F", "J/P"]
+        },
+        {
+            "result_name": "p_n_h_smote_results",
+            "model_label": "Plank & Hovy SMOTE",
+            "function": "run_planknhovy_method",
+            "resampling_method": "smote",
+            "axes": ["E/I", "S/N", "T/F", "J/P"]
+        },
+        {
+            "result_name": "res1",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation",
+            "function": "run_late_fusion_method",
+            "resampling_method": null,
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "S": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "T": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "J": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] }
+            }
+        },
+        {
+            "result_name": "res2",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation Bln SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "borderline_smote",
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "S": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "T": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "J": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] }
+            }
+        },
+        {
+            "result_name": "res3",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "smote",
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "S": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "T": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] },
+                "J": { "feature_matrices": ["X_ph", "X_pos", "X_entropy"], "weights": [0.8, 0.1, 0.1] }
+            }
+        },
+        {
+            "result_name": "res4",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation + Lexicon",
+            "function": "run_late_fusion_method",
+            "resampling_method": null,
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res5",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation + Lexicon Bln SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "borderline_smote",
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res6",
+            "model_label": "Logistic Regression - Bag of Words + POS + Punctuation + Lexicon SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "smote",
+            "model_type": "lr",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res7",
+            "model_label": "SVM - Bag of Words + POS + Punctuation + Lexicon",
+            "function": "run_late_fusion_method",
+            "resampling_method": null,
+            "model_type": "svm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res8",
+            "model_label": "SVM - Bag of Words + POS + Punctuation + Lexicon Bln SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "borderline_smote",
+            "model_type": "svm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res9",
+            "model_label": "SVM - Bag of Words + POS + Punctuation + Lexicon SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "smote",
+            "model_type": "svm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res10",
+            "model_label": "LightGBM - Bag of Words + POS + Punctuation + Lexicon",
+            "function": "run_late_fusion_method",
+            "resampling_method": null,
+            "model_type": "lgbm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res11",
+            "model_label": "LightGBM - Bag of Words + POS + Punctuation + Lexicon Bln SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "borderline_smote",
+            "model_type": "lgbm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        },
+        {
+            "result_name": "res12",
+            "model_label": "LightGBM - Bag of Words + POS + Punctuation + Lexicon SMOTE",
+            "function": "run_late_fusion_method",
+            "resampling_method": "smote",
+            "model_type": "lgbm",
+            "axes": {
+                "E": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_ei_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "S": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_sn_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] },
+                "T": { "feature_matrices": ["X_ph", "X_entropy"], "weights": [0.8, 0.2] },
+                "J": { "feature_matrices": ["X_ph", "X_entropy", "X_pos", "X_jp_lexicon"], "weights": [0.6, 0.1, 0.1, 0.2] }
+            }
+        }
+    ]
+}
